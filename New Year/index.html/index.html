@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>I’m Sorry &amp; Happy New Year</title>
+  <style>
+    :root {
+      --bg: #0e0d12;
+      --card: #191720;
+      --card-2: #23202c;
+      --text: #f5f0ea;
+      --muted: #b7b0c2;
+      --accent: #e6b882;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #262030 0%, var(--bg) 68%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .header {
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0b0a0f;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    .stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.35s ease;
+    }
+
+    .stage img.fading {
+      opacity: 0.15;
+    }
+
+    .media-note {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(14, 13, 18, 0.82);
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .line {
+      font-size: 1.06rem;
+      line-height: 1.7;
+      margin: 18px 0 12px;
+      min-height: 92px;
+      color: var(--text);
+      transition: opacity 0.35s ease;
+    }
+
+    .line.fading {
+      opacity: 0.15;
+    }
+
+    .song-bar {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .song-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .song-label strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    audio {
+      width: 100%;
+      height: 38px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #19130d;
+    }
+
+    .secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .counter {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .audio-err {
+      font-size: 0.8rem;
+      color: #f39c8b;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="header">
+      <div class="tag">Happy New Year • A Quiet Note</div>
+      <h1>I’m Sorry</h1>
+    </div>
+
+    <div class="stage">
+      <img id="slideImg" src="" alt="Memory slide" />
+      <div id="imgErr" class="media-note"></div>
+    </div>
+
+    <p id="slideText" class="line"></p>
+
+    <div class="song-bar">
+      <div class="song-label">
+        <span>Now playing</span>
+        <strong id="songTitle">—</strong>
+      </div>
+      <audio id="player" controls preload="metadata"></audio>
+      <div id="audioErr" class="audio-err"></div>
+    </div>
+
+    <div class="controls">
+      <button id="prevBtn" class="secondary" type="button">← Back</button>
+      <button id="nextBtn" class="primary" type="button">Next →</button>
+      <span id="counter" class="counter">1 / 10</span>
+    </div>
+  </main>
+
+  <script>
+    // ============================================================
+    // EDIT YOUR LINES HERE (keep image & Music paths matching your folder)
+    // ============================================================
+    const slides = [
+      {
+        image: "photo1.jpg",
+        audio: "Music/Arz-Kiya-Hai.mp3",
+        songName: "Arz Kiya Hai",
+        text: "I’m really sorry for surprising you with that small box of chocolates without telling you first."
+      },
+      {
+        image: "photo2.jpg",
+        audio: "Music/Arz-Kiya-Hai.mp3",
+        songName: "Arz Kiya Hai",
+        text: "I was happy to share my scholar enrollment news, and informing you beforehand completely slipped my mind."
+      },
+      {
+        image: "photo3.jpg",
+        audio: "Music/jo-tum-mere-ho.mp3",
+        songName: "Jo Tum Mere Ho",
+        text: "I never meant to shock or embarrass you in front of your parents—that mistake is completely on me."
+      },
+      {
+        image: "photo4.jpg",
+        audio: "Music/jo-tum-mere-ho.mp3",
+        songName: "Jo Tum Mere Ho",
+        text: "Seeing you pay me back for the chocolates and feel distant since then has made me feel genuinely guilty."
+      },
+      {
+        image: "photo5.jpg",
+        audio: "Music/khat.mp3",
+        songName: "Khat",
+        text: "I truly value our friendship and didn’t think my carelessness would turn out like this."
+      },
+      {
+        image: "photo6.jpeg",
+        audio: "Music/khat.mp3",
+        songName: "Khat",
+        text: "Please take all the space and time you need—there is zero pressure to reply right away."
+      },
+      {
+        image: "photo7.jpg",
+        audio: "Music/tu-thodi-der-theher-ja.mp3",
+        songName: "Tu Thodi Der Theher Ja",
+        text: "Even in silence, I’m grateful for the moments we’ve shared and still feel sorry for that day."
+      },
+      {
+        image: "photo8.jpg",
+        audio: "Music/tu-thodi-der-theher-ja.mp3",
+        songName: "Tu Thodi Der Theher Ja",
+        text: "Wishing you and your family calm, good health, and peace in the year ahead."
+      },
+      {
+        image: "photo9.jpg",
+        audio: "Music/Arz-Kiya-Hai.mp3",
+        songName: "Arz Kiya Hai",
+        text: "May everything ahead be lighter, kinder, and stress-free for you."
+      },
+      {
+        image: "photo10.jpg",
+        audio: "Music/jo-tum-mere-ho.mp3",
+        songName: "Jo Tum Mere Ho",
+        text: "Happy New Year. I’m truly sorry again, and take care."
+      }
+    ];
+
+    let i = 0;
+    const img = document.getElementById("slideImg");
+    const imgErr = document.getElementById("imgErr");
+    const text = document.getElementById("slideText");
+    const songTitle = document.getElementById("songTitle");
+    const player = document.getElementById("player");
+    const audioErr = document.getElementById("audioErr");
+    const counter = document.getElementById("counter");
+
+    function showSlide(index, autoPlay = false) {
+      i = (index + slides.length) % slides.length;
+      const s = slides[i];
+
+      img.classList.add("fading");
+      text.classList.add("fading");
+
+      setTimeout(() => {
+        imgErr.style.display = "none";
+        imgErr.textContent = "";
+        img.src = s.image;
+        text.textContent = s.text;
+        songTitle.textContent = s.songName || s.audio;
+        counter.textContent = `${i + 1} / ${slides.length}`;
+
+        img.classList.remove("fading");
+        text.classList.remove("fading");
+      }, 140);
+
+      audioErr.textContent = "";
+      if (player.getAttribute("data-src") !== s.audio) {
+        player.setAttribute("data-src", s.audio);
+        player.src = s.audio;
+        player.load();
+      }
+      if (autoPlay) {
+        player.play().catch(() => {});
+      }
+    }
+
+    img.addEventListener("error", () => {
+      imgErr.style.display = "block";
+      imgErr.textContent = `Could not load ${img.getAttribute("src")} — check the URL and file name.`;
+    });
+
+    player.addEventListener("error", () => {
+      audioErr.textContent = `Could not load ${player.getAttribute("data-src")} — check exact filename in Music.`;
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => showSlide(i + 1, true));
+    document.getElementById("prevBtn").addEventListener("click", () => showSlide(i - 1, true));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") showSlide(i + 1, true);
+      if (e.key === "ArrowLeft") showSlide(i - 1, true);
+    });
+
+    showSlide(0, false);
+  </script>
+</body>
+</html>
